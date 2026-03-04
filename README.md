@@ -1,8 +1,22 @@
 # Pneumonia Detection from Chest X-Rays
 
-Automated screening tool that classifies pediatric chest X-rays as **NORMAL** or **PNEUMONIA** using transfer learning with VGG16 and ResNet50. Includes Grad-CAM interpretability to show where the model focuses on each X-ray, threshold analysis for clinical sensitivity/specificity tradeoffs, and an honest discussion of the limitations of deploying AI in healthcare.
+**Author:** Okurut Maurice Leonard
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue) ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange) ![License](https://img.shields.io/badge/License-MIT-green)
+
+Automated screening tool that classifies pediatric chest X-rays as **NORMAL** or **PNEUMONIA** using transfer learning with VGG16 and ResNet50. Includes Grad-CAM interpretability to show where the model focuses on each X-ray, threshold analysis for clinical sensitivity/specificity tradeoffs, and an honest discussion of the limitations of deploying medical AI responsibly.
 
 **Dataset:** 5,863 chest X-ray images from Guangzhou Women and Children's Medical Center ([Kaggle](https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia))
+
+---
+
+## Demo / Preview
+
+![Class Distribution](./figures/class_distribution.png)
+
+> Run the notebook to generate Grad-CAM overlays and evaluation plots. Output figures are saved to `/figures` and `/gradcam_outputs`.
+
+---
 
 ## Results
 
@@ -15,18 +29,22 @@ Automated screening tool that classifies pediatric chest X-rays as **NORMAL** or
 
 *Run the notebook to populate actual metrics.*
 
+---
+
 ## Project Structure
 
 ```
 pneumonia-detection/
 ├── notebooks/
-│   └── pneumonia_detection.ipynb   # Full analysis notebook
-├── models/                          # Saved model weights (.h5)
-├── figures/                         # All visualizations
-├── gradcam_outputs/                 # Grad-CAM heatmap overlays
+│   └── pneumonia_detection.ipynb  # Full analysis notebook
+├── models/                        # Saved model weights (.h5)
+├── figures/                       # All visualizations
+├── gradcam_outputs/               # Grad-CAM heatmap overlays
 ├── requirements.txt
 └── README.md
 ```
+
+---
 
 ## Setup
 
@@ -44,6 +62,8 @@ jupyter notebook notebooks/pneumonia_detection.ipynb
 
 The notebook downloads the dataset automatically via kagglehub on first run. GPU recommended for training (CPU will work but slowly).
 
+---
+
 ## Notebook Sections
 
 1. **Setup & Data Loading** — Dependencies, Kaggle download, class distribution
@@ -57,6 +77,8 @@ The notebook downloads the dataset automatically via kagglehub on first run. GPU
 9. **Clinical & Ethical Considerations** — Regulatory, bias, and deployment reality
 10. **Deliverables Checklist**
 
+---
+
 ## Key Design Decisions
 
 - **GlobalAvgPool over Flatten**: 10-100x fewer parameters, acts as spatial regularizer
@@ -65,6 +87,14 @@ The notebook downloads the dataset automatically via kagglehub on first run. GPU
 - **Grad-CAM from scratch**: Demonstrates understanding, not just library usage
 - **Threshold analysis**: Clinical screening demands tunable sensitivity/specificity
 
+---
+
 ## Tech Stack
 
-Python, TensorFlow/Keras, NumPy, Matplotlib, Seaborn, scikit-learn, OpenCV, kagglehub
+Python - TensorFlow/Keras - NumPy - Matplotlib - Seaborn - scikit-learn - OpenCV - kagglehub
+
+---
+
+## License
+
+MIT License - Okurut Maurice Leonard
