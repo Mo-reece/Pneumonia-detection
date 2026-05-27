@@ -97,4 +97,8 @@ Python - TensorFlow/Keras - NumPy - Matplotlib - Seaborn - scikit-learn - OpenCV
 
 ## License
 
-MIT License - Okurut Maurice Leonard
+MIT License - see [LICENSE](LICENSE).
+
+## Responsible AI Note
+
+This is a portfolio and learning project, not a clinical product. See [MODEL_CARD.md](MODEL_CARD.md) for intended use, limitations, evaluation scope, and responsible-use notes.
